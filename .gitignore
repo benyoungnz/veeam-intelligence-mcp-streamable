@@ -1,0 +1,23 @@
+# Veeam Intelligence MCP Server (cloned separately by the user)
+veeam-intelligence-mcp/
+
+# Dependencies
+node_modules/
+
+# Config with credentials
+config.json
+
+# Environment variables
+.env
+.env.local
+
+# Logs
+*.log
+
+# IDE and editor files
+.idea/
+.vscode/
+.DS_Store
+
+# Claude Code settings (local only)
+.claude

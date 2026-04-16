@@ -1,0 +1,41 @@
+{
+    "name": "veeam-intelligence-mcp-wrapper",
+    "version": "1.0.0",
+    "description": "HTTP wrapper for Veeam Intelligence MCP server with Streamable HTTP transport and multi-product support",
+    "type": "module",
+    "main": "build/index.js",
+    "scripts": {
+        "build": "rm -rf build/ && node esbuild.config.js",
+        "start": "node build/index.js",
+        "dev": "node --env-file-if-exists=.env esbuild.config.js && node --env-file-if-exists=.env build/index.js",
+        "typecheck": "tsc --noEmit"
+    },
+    "keywords": [
+        "veeam",
+        "mcp",
+        "model-context-protocol",
+        "veeam-intelligence",
+        "http-server"
+    ],
+    "author": "Veeam",
+    "license": "MIT",
+    "engines": {
+        "node": ">=24.0.0",
+        "npm": ">=10.0.0"
+    },
+    "dependencies": {
+        "@modelcontextprotocol/sdk": "^1.29.0",
+        "express": "^5.0.1",
+        "zod": "^4.3.6",
+        "axios": "^1.15.0",
+        "rxjs": "7.8.2",
+        "socket.io-client": "4.8.3",
+        "uuid": "13.0.0"
+    },
+    "devDependencies": {
+        "@types/express": "^5.0.0",
+        "@types/node": "^24.0.0",
+        "esbuild": "0.28.0",
+        "typescript": "6.0.2"
+    }
+}

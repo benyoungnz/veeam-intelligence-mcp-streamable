@@ -1,0 +1,21 @@
+services:
+  veeam-mcp-wrapper:
+    build:
+      context: .
+      dockerfile: wrapper/Dockerfile
+    image: veeam-mcp-wrapper:latest
+    container_name: veeam-mcp-wrapper
+    ports:
+      - "${PORT:-3000}:${PORT:-3000}"
+    volumes:
+      # Mount config.json from root into the container
+      - ./config.json:/app/wrapper/config.json:ro
+    environment:
+      - NODE_ENV=production
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "sh", "-c", "wget --no-verbose --tries=1 --spider http://localhost:${PORT:-3000}/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s

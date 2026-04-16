@@ -1,0 +1,38 @@
+{
+    "server": {
+        "port": 3000,
+        "host": "0.0.0.0",
+        "apiKey": "your-secret-api-key-here",
+        "apiKeyHeader": "Authorization",
+        "corsOrigins": ["*"]
+    },
+    "products": [
+        {
+            "id": "vone-production",
+            "displayName": "Veeam ONE (Production)",
+            "type": "vone",
+            "webUrl": "https://vone.example.com:1239/",
+            "username": "domain\\username",
+            "password": "your-password",
+            "acceptSelfSignedCert": true
+        },
+        {
+            "id": "vbr-production",
+            "displayName": "Backup & Replication (Production)",
+            "type": "vbr",
+            "webUrl": "https://vbr.example.com:9419/",
+            "username": "domain\\username",
+            "password": "your-password",
+            "acceptSelfSignedCert": true
+        },
+        {
+            "id": "vspc-production",
+            "displayName": "Service Provider Console (Production)",
+            "type": "vspc",
+            "webUrl": "https://vspc.example.com:1280/",
+            "username": "admin",
+            "password": "your-password",
+            "acceptSelfSignedCert": true
+        }
+    ]
+}
